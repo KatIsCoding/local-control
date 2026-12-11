@@ -1,0 +1,21 @@
+[Unit]
+Description=local-control BLE HID bridge
+Documentation=https://github.com/
+After=bluetooth.service network-online.target tailscaled.service
+Wants=bluetooth.service network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/snow/projects/local-control
+Environment=PYTHONUNBUFFERED=1
+Environment=LOCAL_CONTROL_TOKEN=local-control
+EnvironmentFile=-/etc/local-control.env
+ExecStartPre=/home/snow/projects/local-control/scripts/unblock-bluetooth.sh
+ExecStart=/home/snow/projects/local-control/scripts/run-bridge.sh
+Restart=on-failure
+RestartSec=5
+SyslogIdentifier=local-control-bridge
+
+[Install]
+WantedBy=multi-user.target

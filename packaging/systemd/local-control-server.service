@@ -1,0 +1,23 @@
+[Unit]
+Description=local-control input server (Linux keyboard/mouse to Mac BLE bridge)
+Documentation=https://github.com/
+After=network-online.target tailscaled.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/snow/projects/local-control
+Environment=PYTHONUNBUFFERED=1
+Environment=LOCAL_CONTROL_BRIDGE_HOST=lab
+Environment=LOCAL_CONTROL_TOKEN=local-control
+EnvironmentFile=-/etc/local-control.env
+RuntimeDirectory=local-control
+RuntimeDirectoryMode=0755
+ExecStart=/home/snow/projects/local-control/scripts/run-server.sh --invert-wheel --status-file /run/local-control/mode
+Restart=on-failure
+RestartSec=2
+SyslogIdentifier=local-control-server
+
+[Install]
+WantedBy=multi-user.target
